@@ -1,0 +1,33 @@
+[Unit]
+Description=BLIZZARD MEDIA Telegram operations manager
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=blzrd-media
+Group=blzrd-media
+WorkingDirectory=/opt/blizzard-media-bot/app
+EnvironmentFile=/opt/blizzard-media-bot/.env
+ExecStart=/opt/blizzard-media-bot/runtime/bin/node /opt/blizzard-media-bot/app/src/main.mjs
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/blizzard-media-bot/data
+MemoryMax=256M
+CPUQuota=30%
+TasksMax=32
+Nice=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
